@@ -72,6 +72,7 @@ button{font-family:inherit;cursor:pointer}
 .top .t2{font-size:12px;opacity:.8;letter-spacing:1px}
 .top .sp{flex:1}
 .pill{border-radius:999px;padding:6px 14px;font-size:13px;font-weight:bold;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.tbtn.home{background:#D93025;color:#fff;border:3px solid #fff;white-space:nowrap}
 .tbtn{background:#fff;border:none;color:var(--navy);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:bold}
 .status{font-size:20px;font-weight:bold;color:var(--sun);padding:0 6px;white-space:nowrap}
 .main{flex:1;display:flex;min-height:0;gap:14px;padding:12px 16px 4px}
@@ -104,6 +105,7 @@ button{font-family:inherit;cursor:pointer}
 .term{font-weight:bold;line-height:1.15}
 .def{font-size:2.2cqw;line-height:1.4;margin-top:1.2cqw;color:var(--ink)}
 /* request banners */
+.rhint{font-size:.8em;color:#5a6270;font-weight:400;margin-top:2px}
 .req{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);z-index:6;border-radius:99px;padding:1cqw 3cqw;font-size:2.6cqw;font-weight:bold;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.3);white-space:nowrap;border:.35cqw solid var(--ink);display:flex;align-items:center;gap:1.2cqw}
 .req.main{background:var(--sun);color:var(--ink)}
 .req.bonus{background:var(--bonus);color:#fff}
@@ -248,7 +250,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="status" id="status"></div>
     <button class="tbtn" id="lawBtn2" title="Luật chơi (R)">📜 Luật chơi</button>
     <button class="tbtn" id="fsBtn" title="Toàn màn hình (F)">⛶</button>
-    <button class="tbtn" id="backBtn" title="Về màn hình chọn (Esc)">✕ Thoát</button>
+    <button class="tbtn home" id="backBtn" title="Về màn hình ban đầu (Esc)">🏠 Màn hình đầu</button>
   </div>
   <div class="main">
     <div class="stage">
@@ -297,8 +299,11 @@ CARDS.forEach(c=>{c.k=c.c.slice(0,2);c.n=parseInt(c.c.slice(3),10);});
 $("lg1").src=LOGO;$("lg2").src=LOGO;
 
 /* ---------- requests & rules ---------- */
-const REQ={A:[["A1","Đọc to từ tiếng Anh",1],["A2","Nói nghĩa tiếng Việt",1],["A3","Nêu định nghĩa",2],["A4","Nêu công thức hoặc vẽ nhanh hình",2],["A5","Cho một ví dụ (số, hình, đồ vật)",2],["A6","Đặt một câu tiếng Anh có từ đó",3]],
-           B:[["B1","Nói từ tiếng Anh",1],["B2","Đọc to từ tiếng Anh đúng phát âm",1],["B3","Đánh vần từ tiếng Anh",2],["B4","Viết từ tiếng Anh lên bảng con",2],["B5","Phát biểu định nghĩa hoặc công thức bằng tiếng Anh",3],["B6","Đặt một câu tiếng Anh có từ đó",3]]};
+const REQ={A:[["A1","Đọc to chuẩn phát âm",1,"Nhìn mặt chữ trên màn hình và đọc to, rõ trọng âm."],["A2","Dịch nhanh sang tiếng Việt",1,"Hô to nghĩa tiếng Việt ngay lập tức."],["A3","Tạo hình cơ thể hoặc vẽ lên không trung",2,"Dùng ngón tay vẽ hình vào không trung, hoặc dùng hai cánh tay tạo góc hoặc đường thẳng tương ứng."],["A4","Cho 1 ví dụ hoặc chỉ nhanh đồ vật thật",2,"Nêu nhanh 1 con số cụ thể, hoặc chỉ tay vào vật quanh mình có hình đó."],["A5","Nêu 1 từ khóa, tính chất hoặc công thức",2,"Không cần đọc định nghĩa dài, chỉ cần nêu 1 đặc điểm cốt lõi hoặc công thức bằng tiếng Việt."],["A6","Ghép thành 1 cụm từ hoặc câu tiếng Anh ngắn",3,"Nói một cụm 3–5 từ chứa từ đó."]],
+           B:[["B1","Nói từ tiếng Anh tương ứng",1,"Bật ra đúng từ vựng tiếng Anh. Chấp nhận phát âm gần đúng nếu nhận ra được từ."],["B2","Hô to chuẩn trọng âm & âm cuối",1,"Phát âm to, chuẩn trọng âm và âm cuối của từ (như /s/, /t/, /d/)."],["B3","Nói chữ cái ĐẦU và CUỐI",2,"Hô nhanh chữ cái mở đầu và chữ cái kết thúc của từ tiếng Anh."],["B4","Đánh vần 3 chữ cái đầu tiên",2,"Vừa vỗ tay theo nhịp, vừa đánh vần 3 chữ cái đầu của từ tiếng Anh."],["B5","Nói 1 từ tiếng Anh khác cùng chủ đề",3,"Nói đúng từ khóa của thẻ và kèm thêm 1 từ tiếng Anh toán học có liên quan."],["B6","Đặt 1 câu tiếng Anh ngắn có từ đó",3,"Nói 1 câu đơn giản chứa từ tiếng Anh tương ứng."]]};
+// Thẻ hình học: chỉ những thẻ này mới gieo yêu cầu A3 (vẽ hình)
+const GEO=new Set(["point","line segment","angle","right angle","triangle","square","rectangle","circle","parallel","perpendicular","ray","acute angle","obtuse angle","regular hexagon","equilateral triangle","rhombus","parallelogram","midpoint","line of symmetry","collinear","angle bisector","vertically opposite angles","isosceles triangle","hypotenuse","perpendicular bisector","congruent triangles","altitude","centroid","orthocenter","cube","rectangular prism","trapezoid","quadrilateral","similar triangles","Pythagorean theorem","pyramid","midsegment","triangle proportionality theorem","convex quadrilateral","apex","slant height","radius","diameter","chord","arc","tangent line","secant","circumcircle","incircle","cyclic quadrilateral","cylinder","cone","sphere","central angle","inscribed angle","supplementary angles","adjacent angles","corresponding angles","alternate interior angles","angle of elevation","coordinate plane","x-axis","y-axis"]);
+const reqOK=r=>r[0]!=="A3"||(!!G&&!!G.cur&&GEO.has(G.cur.en));
 const RULES={
  basic:{name:"Luật 1 · Cơ bản",bonus:false,wrong:0,bwrong:0,desc:["Đúng: + điểm yêu cầu","Sai: 0 điểm","Không có thử thách thêm"]},
  challenge:{name:"Luật 2 · Thử thách",bonus:true,wrong:0,bwrong:0,desc:["Đúng: + điểm yêu cầu","Sai: 0 điểm","Thử thách: đúng + điểm, sai 0"]},
@@ -402,7 +407,7 @@ function updateStatus(){const el=$("status");if(!G){el.textContent="";return;}
 
 /* ---------- law screen ---------- */
 function reqTable(side,showPts){return `<table><tr><th colspan="${showPts?3:2}">MẶT ${side} – ${side==="A"?"TIẾNG ANH":"TIẾNG VIỆT"}</th></tr>`+
- REQ[side].map(r=>`<tr><td style="width:56px"><b>${r[0]}</b></td><td>${r[1]}</td>${showPts?`<td class="p">${r[2]} đ</td>`:""}</tr>`).join("")+"</table>";}
+ REQ[side].map(r=>`<tr><td style="width:56px"><b>${r[0]}</b></td><td>${r[1]}<div class="rhint">${r[3]}</div></td>${showPts?`<td class="p">${r[2]} đ</td>`:""}</tr>`).join("")+"</table>";}
 function lawHtml(){const contest=S.mode==="contest";const R=RULES[S.rule];
  if(!contest)return `<div class="law"><h2>📜 LUẬT CHƠI – CÁ NHÂN</h2><div class="lawchips"><span>Không tính điểm</span><span class="r">Đồng hồ ${S.time} giây</span></div>
  <ol><li>Bấm <b>QUAY</b>: vòng quay chọn ngẫu nhiên một thẻ, hiện <b>mặt A</b> (tiếng Anh) hoặc <b>mặt B</b> (tiếng Việt).</li>
@@ -485,7 +490,7 @@ function reveal(c){$("wheelbox").classList.add("hidden");
 function flip(){if(!G||!G.cur||G.spinning)return;setSide(G.side==="A"?"B":"A",true);}
 
 /* ---------- request roll ---------- */
-function rollReq(list,kind,cb){const r=$("req");r.className="req "+kind;r.classList.remove("hidden");const final=list[Math.random()*list.length|0];let n=0;
+function rollReq(list,kind,cb){list=list.filter(reqOK);const r=$("req");r.className="req "+kind;r.classList.remove("hidden");const final=list[Math.random()*list.length|0];let n=0;
  const show=x=>{r.innerHTML=`${kind==="bonus"?"⚡ THỬ THÁCH":"🎲"} ${x[0]} · ${esc(x[1])}${G.contest?`<span class="pts">${kind==="bonus"?"+":""}${x[2]} điểm</span>`:""}`;};
  const roll=()=>{show(n<7?list[Math.random()*list.length|0]:final);tick();n++;if(n<8)setTimeout(roll,40+n*12);else{if(kind==="bonus")G.breq=final;else G.req=final;ting();cb&&cb();}};roll();}
 function hideReq(){$("req").classList.add("hidden");}
